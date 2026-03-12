@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zola's World — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Mono:wght@300;400&family=Nunito:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal:         #00788C;
+      --teal-bright:  #00BDCF;
+      --teal-dim:     rgba(0,120,140,0.15);
+      --purple:       #1D1160;
+      --purple-mid:   #2d1d8a;
+      --purple-dim:   rgba(29,17,96,0.4);
+      --grey:         #A1A1A4;
+      --grey-dark:    #2a2a2e;
+      --bg:           #0b0b10;
+      --bg2:          #0f0f18;
+      --bg3:          #13131f;
+      --text:         #f0f0f5;
+      --muted:        #6b6b80;
+      --burger-orange: #ff6a00;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:9999;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 50%, rgba(0,120,140,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 70% at 80% 30%, rgba(29,17,96,0.4) 0%, transparent 60%),
+        linear-gradient(160deg, #0b0b10 0%, #0f0d1c 100%);
+      display: flex; align-items: center;
+      padding: 80px 40px;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-content { position: relative; z-index:1; max-width: 700px; }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--teal-bright);
+      border: 1px solid rgba(0,189,207,0.3);
+      padding: 6px 14px; margin-bottom: 24px;
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 12vw, 130px);
+      line-height: 0.9; letter-spacing: 2px;
+      color: var(--text);
+    }
+
+    .hero-name span {
+      display: block;
+      -webkit-text-stroke: 2px var(--teal);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 18px; font-weight: 300; color: var(--grey);
+      letter-spacing: 1px; margin: 20px 0 36px; font-style: italic;
+    }
+
+    .hero-nav { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hero-btn {
+      padding: 12px 28px;
+      font-family: 'DM Mono', monospace; font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .hero-btn.primary { background: var(--teal); color: #fff; }
+    .hero-btn.outline { background: transparent; color: var(--teal-bright); border: 1px solid var(--teal); }
+
+    .section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+    .section-head { margin-bottom: 52px; }
+    .section-eyebrow {
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--teal-bright); display: block; margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 6vw, 64px); letter-spacing: 2px;
+      color: var(--text); line-height: 1;
+    }
+    .section-title .accent { color: var(--teal-bright); }
+
+    .movies { display: flex; flex-direction: column; gap: 3px; }
+    .movie {
+      display: grid; grid-template-columns: 150px 1fr;
+      background: var(--bg2);
+      border-left: 3px solid transparent;
+      transition: all 0.3s;
+      overflow: hidden;
+    }
+    .movie:hover { border-left-color: var(--teal-bright); transform: translateX(6px); }
+    .movie-img { position: relative; overflow: hidden; background: var(--purple); }
+    .movie-img img { width:100%; height:100%; object-fit:cover; filter: saturate(0.7); transition: 0.4s; }
+    .movie:hover .movie-img img { filter: saturate(1.1); transform: scale(1.06); }
+    .movie-num {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 8px 10px; background: linear-gradient(transparent, rgba(11,11,16,0.95));
+      font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--teal-bright);
+    }
+    .movie-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .movie-title { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--text); }
+    .movie-score { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--teal-bright); }
+    .movie-desc { font-size: 15px; color: #8888a0; line-height: 1.7; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { padding: 4px 12px; font-size: 10px; font-family: 'DM Mono', monospace; background: rgba(0,120,140,0.12); border: 1px solid rgba(0,120,140,0.3); color: var(--teal-bright); }
+
+    /* Burger Section Styles */
+    .burger-section {
+      background-color: #0d0d0d;
+      background-image: radial-gradient(ellipse at top, #1a0800 0%, #0d0d0d 70%);
+      padding: 100px 20px;
+      text-align: center;
+    }
+    .burger-section h1 {
+      font-family: 'Bebas Neue', sans-serif; font-size: 5rem; color: var(--burger-orange);
+      text-shadow: 0 0 40px rgba(255,106,0,0.6);
+    }
+    .burger-photo { width: 100%; max-width: 560px; border-radius: 20px; box-shadow: 0 20px 60px rgba(255, 106, 0, 0.3); margin: 40px auto; display: block;}
+    .ingredients { display: flex; flex-direction: column; align-items: center; font-family: 'Nunito', sans-serif;}
+    .layer { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 13px 40px; width: 100%; max-width: 520px; font-weight: 700; text-transform: uppercase; transition: 0.2s; }
+    .layer:hover { transform: scaleX(1.05); }
+    .bun-top { background: linear-gradient(135deg, #c8730a, #e8931a); border-radius: 80px 80px 8px 8px; color: #fff; font-family: 'Bebas Neue'; font-size: 1.4rem; }
+    .lettuce { background: linear-gradient(135deg, #0a3a0a, #1a5a1a); color: #88ee66; }
+    .pickles { background: linear-gradient(135deg, #1a4a1a, #2a6a2a); color: #aaff88; }
+    .cheese  { background: linear-gradient(135deg, #c8900a, #e8b81a); color: #3a2000; }
+    .bacon   { background: linear-gradient(135deg, #7a1515, #a02020); color: #ffaaaa; }
+    .patty   { background: linear-gradient(135deg, #2a1200, #4a2000); border: 2px solid #6b3300; color: #d4824a; }
+    .bun-bottom { background: linear-gradient(135deg, #b8630a, #d8831a); border-radius: 8px 8px 50px 50px; color: #fff; font-family: 'Bebas Neue'; font-size: 1.4rem; }
+
+    /* Dog Section */
+    .dog-section { padding: 80px 40px; text-align: center; background: var(--bg3); }
+    .dog-section h1 { font-family: 'Bebas Neue'; font-size: 4rem; color: var(--teal-bright); margin-bottom: 20px; }
+    .dog-section img { border-radius: 20px; border: 4px solid var(--teal); max-width: 100%; }
+
+    .birthday-wrapper { background: var(--bg2); padding: 80px 0; border-top: 1px solid rgba(0,120,140,0.2); }
+    .bday-inner { max-width: 1000px; margin: 0 auto; padding: 0 40px; }
+    .bday-big { font-family: 'Bebas Neue'; font-size: clamp(60px, 11vw, 120px); line-height: 0.9; color: var(--text); }
+    .bday-big .teal { color: var(--teal-bright); }
+    .bday-cake img { width: 180px; height: 180px; object-fit: cover; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); border: 3px solid var(--teal); animation: floatHex 5s ease-in-out infinite; }
+    .bday-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 3px; margin-top: 40px; }
+    .bday-card { background: var(--bg3); padding: 28px 24px; border-top: 3px solid transparent; transition: 0.3s; }
+    .bday-card:hover { border-top-color: var(--teal-bright); }
+
+    .stripe-divider { height: 4px; background: repeating-linear-gradient(90deg, var(--teal) 0, var(--teal) 20px, var(--purple) 20px, var(--purple) 40px, var(--grey-dark) 40px, var(--grey-dark) 60px); opacity: 0.6; }
+
+    .contact-wrapper { background: var(--bg3); padding: 64px 40px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 30px;}
+    .contact-link { display: flex; align-items: center; gap: 12px; padding: 16px 24px; background: var(--bg2); color: var(--text); text-decoration: none; font-family: 'DM Mono'; flex: 1; min-width: 220px; border: 1px solid rgba(255,255,255,0.05);}
+    .contact-link:hover { border-color: var(--teal); color: var(--teal-bright); }
+
+    footer { padding: 28px 40px; text-align: center; font-family: 'DM Mono'; font-size: 10px; color: #444; border-top: 1px solid rgba(255,255,255,0.03); }
+    @keyframes floatHex { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-14px) rotate(3deg); } }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Johannesburg, South Africa · Est. 2025</div>
+    <h1 class="hero-name">Zola's <span>World.</span></h1>
+    <p class="hero-sub">Cinema, Cuisine, & Celebrations</p>
+    <div class="hero-nav">
+      <a href="#movies" class="hero-btn primary">🎬 Films</a>
+      <a href="#burger" class="hero-btn outline">🍔 The Burger</a>
+      <a href="#dogs" class="hero-btn outline">🐕 Dogs</a>
+      <a href="#birthday" class="hero-btn outline">🎂 Birthday</a>
+    </div>
+  </div>
+</div>
+
+<div class="stripe-divider"></div>
+
+<div id="movies" class="section">
+    <div class="section-head">
+      <span class="section-eyebrow">Personal Canon</span>
+      <h2 class="section-title">All-Time <span class="accent">Movies</span></h2>
+      <div style="width: 48px; height: 3px; background: var(--teal); margin-top: 14px;"></div>
+    </div>
+    <div class="movies">
+      <div class="movie">
+        <div class="movie-img"><img src="https://m.media-amazon.com/images/M/MV5BMjIxNjAzODg0NF5BMl5BanBnXkFtZTYwMDMxNTY2._V1_.jpg" alt="Training Day"/><div class="movie-num">01</div></div>
+        <div class="movie-body">
+          <div class="movie-title">Training Day</div>
+          <div class="movie-score">9.4 <small>/ 10</small></div>
+          <p class="movie-desc">Rookie LAPD narcotics cop Jake Hoyt spends one explosive day under the wing of veteran detective Alonzo Harris.</p>
+          <div class="tags"><span class="tag">🏆 Oscar — Best Actor</span><span class="tag">🎬 Crime Thriller</span></div>
+        </div>
+      </div>
+      <div class="movie">
+        <div class="movie-img"><img src="https://m.media-amazon.com/images/M/MV5BMjIyNTQ5NjQ1OV5BMl5BanBnXkFtZTcwODg1MDU4OA@@._V1_.jpg" alt="Django"/><div class="movie-num">02</div></div>
+        <div class="movie-body">
+          <div class="movie-title">Django Unchained</div>
+          <div class="movie-score">9.6 <small>/ 10</small></div>
+          <p class="movie-desc">Tarantino's audacious, blood-soaked revenge odyssey — brutally funny, stylistically unmatched.</p>
+          <div class="tags"><span class="tag">🏆 Oscar — Best Screenplay</span><span class="tag">🌵 Western</span></div>
+        </div>
+      </div>
+      <div class="movie">
+        <div class="movie-img"><img src="https://m.media-amazon.com/images/M/MV5BYTYxNGMyZTYtMDZmMy00MWIzLWFjMTEtMTg4ZDc0ZDkxNjNlXkEyXkFqcGdeQXVyNjY5NDU4NjI@._V1_.jpg" alt="Lion King"/><div class="movie-num">03</div></div>
+        <div class="movie-body">
+          <div class="movie-title">The Lion King</div>
+          <div class="movie-score">9.8 <small>/ 10</small></div>
+          <p class="movie-desc">Disney's crowning achievement — Shakespearean in structure, breathtaking in animation.</p>
+          <div class="tags"><span class="tag">🏆 Oscar — Best Score</span><span class="tag">🦁 Animation</span></div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<div class="stripe-divider"></div>
+
+<div id="burger" class="burger-section">
+    <h1>The Ultimate Double</h1>
+    <p style="letter-spacing: 4px; color: #666; text-transform: uppercase;">2 Patties • Double Cheese • Bacon • Pickles • Lettuce</p>
+    <img class="burger-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&q=80" alt="Burger" />
+    <div class="ingredients">
+        <div class="layer bun-top"><span class="icon">🍞</span> Sesame Bun Top</div>
+        <div class="layer lettuce"><span class="icon">🥬</span> Fresh Lettuce</div>
+        <div class="layer pickles"><span class="icon">🥒</span> Dill Pickles</div>
+        <div class="layer cheese"><span class="icon">🧀</span> Cheddar Cheese</div>
+        <div class="layer bacon"><span class="icon">🥓</span> Crispy Bacon</div>
+        <div class="layer patty"><span class="icon">🥩</span> Beef Patty #1</div>
+        <div class="layer cheese"><span class="icon">🧀</span> Cheddar Cheese</div>
+        <div class="layer bacon"><span class="icon">🥓</span> Crispy Bacon</div>
+        <div class="layer patty"><span class="icon">🥩</span> Beef Patty #2</div>
+        <div class="layer bun-bottom"><span class="icon">🍞</span> Sesame Bun Bottom</div>
+    </div>
+    <p style="margin-top:20px; color: #444; font-size: 12px;">Built by Zola Huna • HTML Nesting Exercise</p>
+</div>
+
+<div class="stripe-divider"></div>
+
+<div id="dogs" class="dog-section">
+    <h1>I am a Dog Person</h1>
+    <img src="https://raw.githubusercontent.com/appbrewery/webdev/main/puppy.gif" alt="puppy digging through sand">
+</div>
+
+<div class="stripe-divider"></div>
+
+<div class="birthday-wrapper" id="birthday">
+  <div class="bday-inner">
+    <div class="bday-big">IT'S MY<br/><span class="teal">BIRTH</span>DAY!</div>
+    <div style="background: var(--purple); color: var(--teal-bright); padding: 10px 24px; display: inline-block; font-family: 'DM Mono'; margin: 20px 0;">🗓️ Monday · October 7th · Alberton</div>
+    <div class="bday-cake"><img src="https://raw.githubusercontent.com/appbrewery/webdev/main/birthday-cake3.4.jpeg" alt="Cake"/></div>
+    <div class="bday-cards">
+      <div class="bday-card"><h3>📍 Where</h3><p>Alberton, Johannesburg.</p></div>
+      <div class="bday-card"><h3>🎁 Bring</h3><ul style="list-style:none; color:var(--grey)"><li>▸ Balloons</li><li>▸ Cake</li><li>▸ Appetite</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-wrapper" id="contact">
+  <div class="contact-inner" style="max-width:900px; margin:0 auto;">
+    <h2 style="font-family:'Bebas Neue'; font-size:48px;">Get In Touch</h2>
+    <div class="contact-links">
+      <a href="tel:+27659489509" class="contact-link">📞 +27 65 948 9509</a>
+      <a href="mailto:zolahuna.zo@gmail.com" class="contact-link">✉️ zolahuna.zo@gmail.com</a>
+      <a href="https://github.com/ZeeHuna" class="contact-link">💻 github.com/ZeeHuna</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Zola Huna · Johannesburg · 2026 · Hornets Forever 🐝
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zola's Birthday Invite</title>
+    <style>
+        :root {
+            --hornets-teal: #00788C;
+            --hornets-purple: #1D1160;
+            --hornets-silver: #A1A1A4;
+            --dark-bg: #0b0b0b;
+            --card-bg: #151515;
+            --text-light: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .invite-card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--hornets-teal);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 120, 140, 0.3);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            overflow: hidden;
+            padding-bottom: 30px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--hornets-purple), var(--hornets-teal));
+            padding: 40px 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: var(--hornets-silver);
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        .cake-img {
+            width: 80%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid var(--hornets-teal);
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .cake-img:hover {
+            transform: scale(1.03);
+        }
+
+        .info-section {
+            padding: 0 30px;
+            text-align: left;
+        }
+
+        h3 {
+            color: var(--hornets-teal);
+            border-bottom: 1px solid var(--hornets-purple);
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        li::before {
+            content: "🏀";
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .map-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: var(--hornets-teal);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .map-btn:hover {
+            background-color: #005f6e;
+        }
+
+        .footer-tag {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: var(--hornets-silver);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invite-card">
+        <div class="header">
+            <h1>It's My Birthday!</h1>
+            <h2>Monday, 7th October</h2>
+        </div>
+
+        <img class="cake-img" src="https://raw.githubusercontent.com/appbrewery/webdev/main/birthday-cake3.4.jpeg" alt="purple birthday cake with candles" />
+
+        <div class="info-section">
+            <h3>What to bring:</h3>
+            <ul>
+                <li><strong>Balloons</strong> (I love balloons)</li>
+                <li><strong>Cake</strong> (I'm really good at eating)</li>
+                <li><strong>An appetite</strong> (There will be lots of food)</li>
+            </ul>
+
+            <h3>Location:</h3>
+            <p>Join the celebration in Johannesburg!</p>
+            <a class="map-btn" href="https://www.google.com/maps/@35.7040744,139.5577317,3a,75y,209.6h,87.01t,8.72r/data=!3m6!1e1!3m4!1sgT28ssf0BB2LxZ63JNcL1w!2e0!7i13312!8i6656" target="_blank">📍 View Google Map</a>
+        </div>
+
+        <div class="footer-tag">#HornetsSpirit #ZolasBigDay</div>
+    </div>
+
+</body>
+</html>
